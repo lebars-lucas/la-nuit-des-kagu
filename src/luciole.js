@@ -1,0 +1,1 @@
+export const luciole = '<svg class="luciole" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="currentColor" opacity=".22"/><circle cx="10" cy="10" r="4" fill="currentColor"/></svg>'

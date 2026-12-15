@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<script>
+// La page 404 peut s'afficher à n'importe quelle adresse : on fixe la racine du site avant de charger les fichiers.
+(function () {
+  var l = location, r = /404(\.html)?$/.test(l.pathname) ? l.pathname.replace(/[^/]*$/, '') : /\.github\.io$/.test(l.hostname) ? '/' + l.pathname.split('/')[1] + '/' : '/'
+  document.write('<base href="' + r + '">')
+})()
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>%TITRE404%</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="%INDIGO%">
+<link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/src/styles/perdu.css">
+</head>
+<body>
+<!--page-->
+<script type="module" src="/src/perdu.js"></script>
+</body>
+</html>

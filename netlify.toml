@@ -1,0 +1,7 @@
+# Netlify lit ce fichier tout seul : chaque push sur main reconstruit et publie le site.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

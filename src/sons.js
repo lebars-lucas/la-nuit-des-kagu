@@ -30,6 +30,7 @@ export async function activer(oui) {
     if (Howler.ctx && Howler.masterGain) {
       etat.filtre = Howler.ctx.createBiquadFilter(); etat.filtre.type = 'lowpass'; etat.filtre.frequency.value = 20000
       Howler.masterGain.disconnect(); Howler.masterGain.connect(etat.filtre); etat.filtre.connect(Howler.ctx.destination)
+      etat.mesure = Howler.ctx.createAnalyser(); etat.mesure.fftSize = 512; etat.filtre.connect(etat.mesure); etat.onde = new Uint8Array(512)
     }
   }
   etat.actif = oui
@@ -72,6 +73,15 @@ export function parler(cle, fin) {
   etat.voix = p
   return p
 }
+// Volume à cet instant, de 0 à 1 : la lampe qui parle s'en sert pour vaciller
+export function niveau() {
+  if (!etat.mesure) return 0
+  etat.mesure.getByteTimeDomainData(etat.onde); let s = 0
+  for (const v of etat.onde) s += ((v - 128) / 128) ** 2
+  return Math.min(1, Math.sqrt(s / etat.onde.length) * 5)
+}
+// Pendant le film, l'ambiance s'efface
+export function baisser(oui) { const f = etat.ambiance && etat.banque.get(etat.ambiance); if (f) f.fade(f.volume(), oui ? 0 : 0.32, 600) }
 export const taire = () => etat.voix?.stop()
 
 export function etouffer(hz, duree = 2) {

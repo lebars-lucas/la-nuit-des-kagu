@@ -37,7 +37,7 @@ export function creerTiroir({ reduit, scene, auOuvrir, auFermer, jouer }) {
       // la pastille : x et y sur deux courbes différentes, elle décrit un arc
       .fromTo(vol, { x: de.x, scale: k }, { x: vers.x, scale: 1, duration: A.glisse }, 0)
       .fromTo(vol, { y: de.y }, { y: vers.y, duration: A.glisse, ease: 'expo.inOut' }, 0)
-      .fromTo(vol, { backgroundColor: couleurs.jaune }, { backgroundColor: couleurs.washi, duration: 0.4, ease: 'none' }, A.glisse * 0.72)
+      .fromTo(vol, { backgroundColor: couleurs.lanterne }, { backgroundColor: couleurs.hinoki, duration: 0.4, ease: 'none' }, A.glisse * 0.72)
       .fromTo(croix, { scaleX: 0 }, { scaleX: 1, duration: 0.45, stagger: 0.08, ease: 'expo.out' }, A.glisse * 0.85)
       .from(coupe.lines, { yPercent: 115, duration: A.contenu * 1.15, stagger: A.decalage, ease: A.courbeContenu }, entree)
       .from(dlg.querySelectorAll('[data-monte]'), { y: 34, opacity: 0, duration: A.contenu, stagger: A.decalage * 1.4, ease: A.courbeContenu }, entree + 0.16)

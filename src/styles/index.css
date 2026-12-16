@@ -1,5 +1,6 @@
 @import "../polices/polices.css";
 @import "./base.css";
+@import "./entete.css";
 @import "./jour.css";
 @import "./nuit.css";
 @import "./reservation.css";

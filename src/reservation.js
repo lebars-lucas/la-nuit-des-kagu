@@ -1,6 +1,5 @@
 // Parcours de réservation : un écran par question, le ticket se remplit à côté.
 import { contenu as c, reglages as r } from './contenu.js'
-import { luciole } from './luciole.js'
 import * as L from './reservation-logique.js'
 import { jouer } from './sons.js'
 
@@ -27,7 +26,7 @@ export function creerReservation({ ouvrirCb, fermerCb, reduit }) {
     </aside>`
 
   const ecrans = {
-    niveau: () => `<ul class="choix-niveau" data-fleches>${c.niveaux.map((n) => `<li><button type="button" data-v="${n.id}" aria-pressed="${d.niveau === n.id}"><b>${n.nom}</b><span class="lucioles" aria-label="${n.lucioles} lucioles">${luciole.repeat(n.lucioles)}</span><span>${e(n.public)}</span><small>${e(n.texte)}</small></button></li>`).join('')}</ul><p class="aide">${luciole} ${e(c.acte2.infos.lucioles)}</p>`,
+    niveau: () => `<ul class="choix-niveau" data-fleches>${c.niveaux.map((n) => `<li><button type="button" data-v="${n.id}" aria-pressed="${d.niveau === n.id}"><b>${n.nom}</b><span class="aides"><b>${n.aides}</b> coups de pouce</span><span>${e(n.public)}</span><small>${e(n.texte)}</small></button></li>`).join('')}</ul><p class="aide">${e(c.acte2.infos.aides)}</p>`,
     date: () => {
       let m = ''
       return `<div class="calendrier"><div class="semaine" aria-hidden="true">${['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'].map((j) => `<span>${j}</span>`).join('')}</div>

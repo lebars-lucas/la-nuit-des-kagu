@@ -16,6 +16,8 @@ export function creerCollection({ reduit, jouer }) {
   }
   brancher(lignes, choisir); glisser(sec, (pas) => choisir((Math.max(0, etat.actif) + pas + lignes.length) % lignes.length))
   // Les plateaux tombent dans leur cadre, puis le premier se soulève pour montrer le principe
-  new IntersectionObserver((e, o) => { if (!e.at(-1).isIntersecting) return; o.disconnect(); etat.ouvert = true; setTimeout(() => etat.actif < 0 && choisir(0), reduit ? 0 : 2100) }, { threshold: 0.38 }).observe(sec)
+  const ouvrir = () => { etat.ouvert = true; setTimeout(() => etat.actif < 0 && choisir(0), reduit ? 0 : 2100) }
+  if (document.documentElement.classList.contains('passages')) sec.addEventListener('pose', ouvrir, { once: true })
+  else new IntersectionObserver((e, o) => { if (e.at(-1).isIntersecting) { o.disconnect(); ouvrir() } }, { threshold: 0.38 }).observe(sec)
   return etat
 }

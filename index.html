@@ -5,12 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>%TITRE%</title>
 <meta name="description" content="%DESCRIPTION%">
-<meta name="theme-color" content="%AFFICHE%">
-<meta property="og:title" content="%TITRE%">
-<meta property="og:description" content="%DESCRIPTION%">
-<meta property="og:locale" content="fr_FR">
+<meta name="theme-color" content="%LAQUE%">
+<!--seo-->
 <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mouv');if(location.hash==='#nuit')document.documentElement.dataset.acte='2'</script>
+<script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add(...(innerHeight<560?['mouv']:['mouv','passages']));if(matchMedia('(pointer: coarse)').matches||innerWidth<820||(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4)document.documentElement.classList.add('leger');if(location.hash==='#nuit')document.documentElement.dataset.acte='2'</script>
+<link rel="preload" href="/src/polices/zen-latin-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/src/styles/index.css">
 </head>
 <body>

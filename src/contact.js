@@ -5,8 +5,13 @@
 import gsap from 'gsap'
 import { contenu } from './contenu.js'
 import { anim } from './reglages.js'
+import { carte, charger, leger } from './machine.js'
+import { brancherEntete } from './entete.js'
 import { VIDE, avancement, remplissage, manques, mots, lettre } from './contact-etat.js'
 
+brancherEntete()
+let dernier = 0; const entete = document.querySelector('.entete')
+addEventListener('scroll', () => { const y = scrollY; entete.classList.toggle('pose', y > 100); if (Math.abs(y - dernier) < 8) return; entete.classList.toggle('cache', y > dernier && y > 200); dernier = y }, { passive: true })
 const c = contenu.contact, CLE = 'kagu-lettre'
 const $ = (s, p = document) => p.querySelector(s), $$ = (s, p = document) => [...p.querySelectorAll(s)]
 const reduit = matchMedia('(prefers-reduced-motion: reduce)').matches, etroit = matchMedia('(max-width: 900px)')
@@ -62,7 +67,7 @@ form.addEventListener('submit', (e) => {
 })
 function basculer(oui) {
   const va = oui ? fini : form, part = oui ? form : fini
-  const fin = () => { part.hidden = true; va.hidden = false; lampe?.eveiller(oui); scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' }); (oui ? fini : form.elements.sujet[0]).focus({ preventScroll: true }); if (!reduit) gsap.fromTo(va.children, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.07, ease: 'expo.out', clearProps: 'all' }) }
+  const fin = () => { part.hidden = true; va.hidden = false; scrollTo({ top: 0, behavior: reduit ? 'auto' : 'smooth' }); (oui ? fini : form.elements.sujet[0]).focus({ preventScroll: true }); if (!reduit) gsap.fromTo(va.children, { y: 34, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.07, ease: 'expo.out', clearProps: 'all' }) }
   if (reduit) fin(); else gsap.to(part, { opacity: 0, y: -18, duration: 0.35, ease: 'power2.in', onComplete: () => { gsap.set(part, { clearProps: 'all' }); fin() } })
 }
 $('[data-corriger]').onclick = () => basculer(false)
@@ -83,6 +88,5 @@ if (!reduit) gsap.timeline({ defaults: { duration: anim.arrivee.duree, ease: ani
 
 // ── La lampe arrive après le texte ; sans WebGL, une image s'éclaire à la place
 const image = () => document.documentElement.classList.add('sans-3d')
-const webgl = () => { try { return !!document.createElement('canvas').getContext('webgl2') } catch { return false } }
-if (!webgl() || new URLSearchParams(location.search).has('sans3d')) image()
-else import('./trois/scene-contact.js').then(({ SceneContact }) => { lampe = new SceneContact($('#lampe'), { reduit, leger: matchMedia('(pointer: coarse)').matches }); lampe.but = remplissage(etat) / 100; if (reduit) lampe.n = lampe.but; if (import.meta.env.DEV) window.lampe3d = lampe }).catch((e) => { console.warn('3D indisponible', e); image() })
+if (!carte() || new URLSearchParams(location.search).has('sans3d')) image()
+else charger(() => import('./trois/scene-contact.js').then(({ SceneContact }) => { lampe = new SceneContact($('#lampe'), { reduit, leger }); lampe.but = remplissage(etat) / 100; if (reduit) lampe.n = lampe.but; if (import.meta.env.DEV) window.lampe3d = lampe }).catch((e) => { console.warn('3D indisponible', e); image() }))

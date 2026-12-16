@@ -1,0 +1,62 @@
+/* ── L'en-tête : un noren, cinq pans de tissu qui tranchent sur la section (--tissu, posée par main.js : vert-noir ou rouge).
+      .pose : on a quitté le haut de page, les pans sont baissés. .cache : on descend, tout remonte. Le mouvement des liens : entete.js */
+.entete { --h: 5rem; position: fixed; z-index: 20; inset: 0 0 auto; height: var(--h); display: flex; align-items: center; gap: .9rem; padding: 0 var(--marge); color: var(--encre); font-size: 1.0625rem; transition: color .4s, visibility 0s }
+.soir .entete { color: var(--hinoki) }
+.noren { position: absolute; inset: 0; overflow: hidden; /* le tissu ne dépasse jamais la hauteur de l'en-tête */ z-index: -1; display: flex; pointer-events: none }
+.noren i { flex: 1; margin-right: -2px; background: var(--tissu, var(--laque)); transform-origin: 50% 0; translate: 0 -104%; transition: translate .5s cubic-bezier(.5, 0, .8, .4), background-color .4s }
+.noren i:last-child { margin: 0 }
+.entete.pose:not(.cache) .noren i { translate: 0 0; transition: translate .8s var(--glisse), background-color .4s; transition-delay: calc(var(--i) * 55ms), 0s }
+.menu-ouvert .noren i { background: var(--hinoki); translate: 0 0 } html[data-acte="2"].menu-ouvert .noren i { background: var(--encre) }
+/* Le contenu suit les pans */
+.entete > :not(.noren) { transition: translate .45s cubic-bezier(.5, 0, .8, .4), opacity .25s, background-color .3s, color .3s } .entete:not(.cache) > :not(.noren) { transition: translate .9s .12s var(--glisse), opacity .4s .12s, background-color .3s, color .3s }
+.entete.cache, html.bascule .entete { visibility: hidden; transition: color .4s, visibility 0s .5s } .entete.cache > :not(.noren), html.bascule .entete > :not(.noren) { translate: 0 -5.5rem; opacity: 0 }
+.entete.cache:has(:focus-visible) { visibility: visible } .entete.cache:has(:focus-visible) > :not(.noren), .entete.cache:has(:focus-visible) .noren i { translate: 0 0; opacity: 1 }
+html:not(.mouv) .noren i, html:not(.mouv) .entete > * { transition: none }
+
+.entete-logo { display: block; margin-right: clamp(.6rem, 2vw, 2.4rem) } .entete .logo-kagu { display: block; height: 3rem; width: auto } .entete .logo-kagu :is(path, polygon) { fill: currentColor }
+.entete-nav { position: relative; margin-right: auto } .entete-nav ul { display: flex; gap: clamp(1.1rem, 2vw, 2.2rem); list-style: none; margin: 0; padding: 0 }
+.entete-nav a { display: flex; align-items: center; min-height: 2.75rem; text-decoration: none; font-weight: 500; white-space: nowrap }
+.lettres { display: inline-flex; overflow: clip; overflow-clip-margin: 0; height: 1.6em; line-height: 1.6 } .lettres i { position: relative; display: block; font-style: normal; transition: transform .55s var(--glisse); transition-delay: calc(var(--i) * 14ms) } .lettres i::after { content: attr(data-l) / ""; position: absolute; left: 0; top: 100%; color: var(--vif) }
+.entete { --vif: var(--laque); --plein: var(--encre); --sur: var(--hinoki) } .soir .entete, .entete.pose { --vif: var(--lanterne); --plein: var(--hinoki); --sur: var(--encre) } .entete.pose { color: var(--hinoki) }
+html[data-acte="1"].menu-ouvert .entete { color: var(--encre); --vif: var(--laque); --plein: var(--encre); --sur: var(--hinoki) } .sur-jaune:not(.pose) .entete-resa { background: var(--encre); color: var(--hinoki) }
+.entete-nav a:is(:hover, :focus-visible) .lettres i { transform: translateY(-100%) }
+.fil { position: absolute; bottom: .28rem; height: 2px; background: var(--vif); opacity: 0; pointer-events: none }
+.fil[data-sens="droite"] { transition: right .42s var(--glisse), left .62s .07s var(--glisse), opacity .3s, background-color .4s } .fil[data-sens="gauche"] { transition: left .42s var(--glisse), right .62s .07s var(--glisse), opacity .3s, background-color .4s }
+html[data-acte="1"] .menu-nuit, html[data-acte="2"] .menu-jour { display: none !important }
+
+.son { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: 0 .5rem; font-weight: 500 } .son-mot { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .5s var(--glisse) } .son:hover .son-mot { background-size: 100% 1px }
+.son-ondes { display: flex; align-items: center; gap: 3px; height: 1.1rem }
+.son-ondes i { width: 2px; height: 100%; background: currentColor; transform: scaleY(.15); transition: transform .4s }
+.son[aria-pressed="true"] .son-ondes i { animation: onde 1.1s ease-in-out infinite alternate }
+.son-ondes i:nth-child(2) { animation-delay: -.5s !important } .son-ondes i:nth-child(3) { animation-delay: -.9s !important } .son-ondes i:nth-child(4) { animation-delay: -.3s !important }
+@keyframes onde { to { transform: scaleY(.95) } }
+
+/* Les deux boutons : la couleur monte du bas, comme une lampe qu'on remplit */
+.pilule, .entete-resa { position: relative; isolation: isolate; overflow: clip; display: flex; align-items: center; min-height: 2.9rem; padding: 0 1.35rem; border-radius: 99px; white-space: nowrap; font-weight: 700 }
+.pilule { box-shadow: inset 0 0 0 1.5px currentColor } .entete-resa { background: var(--lanterne); color: var(--encre) }
+.pilule::before, .entete-resa::before { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: 50% 50% 0 0 / 60% 60% 0 0; translate: 0 102%; transition: translate .6s var(--glisse), border-radius .6s var(--glisse); background: var(--plein) }
+:is(.pilule, .entete-resa):is(:hover, :focus-visible)::before { translate: 0 0; border-radius: 0 }
+.pilule:is(:hover, :focus-visible), .entete-resa:is(:hover, :focus-visible) { color: var(--sur) }
+.pastille { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px } /* invisible : le point d'où part le rond du tiroir (tiroir.js) */
+.menu-bouton, .menu-mobile { display: none }
+.entete :focus-visible { border-radius: 6px; outline-color: currentColor !important; outline-offset: 3px } .entete :is(.pilule, .entete-resa):focus-visible { border-radius: 99px }
+
+/* Page contact : seulement au-dessus de la colonne du formulaire */
+.entete-courte { right: auto; padding-right: 2rem } .entete-courte .entete-nav a[aria-current="page"] { font-weight: 700 }
+
+@media (max-width: 1320px) { .son-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) } }
+@media (max-width: 1080px) {
+  .entete:not(.entete-courte) { --h: 4.2rem; gap: .25rem } .entete .logo-kagu { height: 2.5rem } .entete-logo { margin-right: auto }
+  .entete-resa { display: none } html[data-acte="2"]:not(.menu-ouvert) .entete:not(.pose) .pilule { background: var(--fond-entete) } /* le cordon de la lampe passe derrière */ .pilule { min-height: 2.75rem; font-size: .95rem; padding: 0 1.05rem }
+  .menu-mobile { display: block; margin-top: 1.6rem } .menu-mobile small { display: block; margin-top: .8rem; font-size: 1rem }
+  .menu-bouton { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; margin-right: -.7rem }
+  .menu-mot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+  .menu-barres, .menu-barres::after { display: block; width: 1.5rem; height: 2px; background: currentColor; transition: transform .35s var(--glisse) }
+  .menu-barres { position: relative; transform: translateY(-3.5px) } .menu-barres::after { content: ""; position: absolute; top: 7px }
+  [aria-expanded="true"] > .menu-barres { transform: rotate(45deg) } [aria-expanded="true"] > .menu-barres::after { transform: translateY(-7px) rotate(-90deg) }
+  .entete > #menu { position: fixed; inset: 0; z-index: -2; height: 100dvh; margin: 0; padding: 6.5rem var(--marge) 2rem; background: var(--hinoki); color: var(--encre); visibility: hidden; translate: 0 0; clip-path: inset(0 0 100%); transition: clip-path .65s cubic-bezier(.7, 0, .2, 1), visibility 0s .65s } html[data-acte="2"] .entete > #menu { background: var(--encre); color: var(--hinoki) }
+  .menu-ouvert .entete > #menu { visibility: visible; clip-path: inset(0); transition: clip-path .75s cubic-bezier(.7, 0, .2, 1), visibility 0s } #menu .fil { display: none }
+  #menu ul { flex-direction: column; gap: 0 } #menu a { font: 700 2rem/1.3 var(--titre); padding: .35rem 0 }
+  #menu li { opacity: 0; translate: 0 1.6rem; transition: opacity .3s, translate .3s } .menu-ouvert #menu li { opacity: 1; translate: 0 0; transition: opacity .5s, translate .8s var(--glisse) } .menu-ouvert #menu li:nth-child(1) { transition-delay: .2s } .menu-ouvert #menu li:nth-child(2) { transition-delay: .25s } .menu-ouvert #menu li:nth-child(3) { transition-delay: .3s } .menu-ouvert #menu li:nth-child(4) { transition-delay: .35s } .menu-ouvert #menu li:nth-child(n + 5) { transition-delay: .4s }
+}
+@media (max-width: 430px) { .son { padding: 0 .4rem } .pilule { font-size: .9rem; padding: 0 .9rem } .entete-courte .entete-nav ul { gap: 1rem } }

@@ -1,28 +1,28 @@
 @import "../polices/polices.css";
 
-/* Page 404. La nuit indigo, une seule lumière. Réglages : src/reglages.js */
+/* Page 404. La nuit, une seule lumière. Réglages : src/reglages.js */
 @view-transition { navigation: auto }
 * { box-sizing: border-box; margin: 0 }
-html { background: var(--indigo) url("/assets/indigo.webp") center / cover fixed; color: var(--washi); -webkit-text-size-adjust: 100% }
-body { font: 400 clamp(1.0625rem, 1rem + .25vw, 1.2rem)/1.5 "Figtree", Arial, sans-serif; min-height: 100svh; overflow: clip }
-body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(circle at 50% 42%, var(--affiche), var(--rouge) 70%); opacity: 0; transition: opacity 1.4s cubic-bezier(.3, 0, .2, 1) } .allumee body::before { opacity: 1 }
+html { background: var(--encre); color: var(--hinoki); -webkit-text-size-adjust: 100% }
+body { font: 400 clamp(1.0625rem, 1rem + .25vw, 1.2rem)/1.5 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; min-height: 100svh; overflow: clip }
+body::before { content: ""; position: fixed; inset: 0; background: radial-gradient(circle at 50% 42%, var(--laque), var(--laque) 70%); opacity: 0; transition: opacity 1.4s cubic-bezier(.3, 0, .2, 1) } .allumee body::before { opacity: 1 }
 /* La lumière que porte la souris */
-.lueur { position: fixed; left: 0; top: 0; width: calc(var(--rayon, 400px) * 2); height: calc(var(--rayon, 400px) * 2); pointer-events: none; will-change: transform; background: radial-gradient(closest-side, rgb(240 167 0 / .42), rgb(240 167 0 / .17) 34%, rgb(184 144 58 / .05) 68%, transparent); transition: opacity 1s } .allumee .lueur { opacity: .35 }
+.lueur { position: fixed; left: 0; top: 0; width: calc(var(--rayon, 400px) * 2); height: calc(var(--rayon, 400px) * 2); pointer-events: none; will-change: transform; background: radial-gradient(closest-side, rgb(255 174 0 / .42), rgb(255 174 0 / .17) 34%, rgb(255 174 0 / .05) 68%, transparent); transition: opacity 1s } .allumee .lueur { opacity: .35 }
 
-header { position: absolute; inset: 0 0 auto; z-index: 2; padding: 1rem clamp(1.25rem, 4vw, 4.5rem) } .logo { display: inline-block; padding: .25rem } .logo-kagu { display: block; height: 3.1rem; width: auto } .logo-kagu :is(path, polygon) { fill: var(--washi) }
+header { position: absolute; inset: 0 0 auto; z-index: 2; padding: 1rem clamp(1.25rem, 4vw, 4.5rem) } .logo { display: inline-block; padding: .25rem } .logo-kagu { display: block; height: 3.1rem; width: auto } .logo-kagu :is(path, polygon) { fill: var(--hinoki) }
 main { position: relative; min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 5.5rem 1.25rem 2.5rem }
 .lecture { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 
 .nombre { display: flex; align-items: center; justify-content: center; gap: clamp(.75rem, 2.2vw, 2.5rem) }
 /* Les chiffres se devinent toujours ; la lumière les révèle */
-.chiffre { font: 400 min(31vw, 54svh)/.8 "Shippori Antique", sans-serif; padding: .03em .02em .07em; color: transparent; background: radial-gradient(circle calc(var(--rayon, 400px) * .78) at var(--x, 50%) var(--y, 50%), #fff1c9, #f6c44a 26%, #b8903a 54%, #6f8b9c 88%) #6f8b9c; -webkit-background-clip: text; background-clip: text; position: relative }
-.chiffre::after { content: "4" / ""; position: absolute; inset: 0; padding: inherit; color: var(--washi); opacity: 0; transition: opacity 1.2s } .allumee .chiffre::after { opacity: 1 }
+.chiffre { font: 700 min(31vw, 54svh)/.8 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; padding: .03em .02em .07em; color: transparent; background: radial-gradient(circle calc(var(--rayon, 400px) * .78) at var(--x, 50%) var(--y, 50%), var(--hinoki), var(--lanterne) 26%, var(--braise) 54%, color-mix(in srgb, var(--hinoki) 40%, var(--encre)) 88%) color-mix(in srgb, var(--hinoki) 40%, var(--encre)); -webkit-background-clip: text; background-clip: text; position: relative }
+.chiffre::after { content: "4" / ""; position: absolute; inset: 0; padding: inherit; color: var(--hinoki); opacity: 0; transition: opacity 1.2s } .allumee .chiffre::after { opacity: 1 }
 .lanterne { --eveil: 0; position: relative; display: block; border: 0; padding: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent }
 .lanterne img { display: block; height: min(31vw, 54svh); width: auto } .lanterne img:first-child { filter: sepia(.35) brightness(calc(.4 + var(--eveil) * .5)) } .lanterne img:last-child { position: absolute; inset: 0; opacity: 0; filter: brightness(calc(.5 + var(--eveil) * .5)); transition: opacity .28s } .lanterne.eveillee img:last-child { opacity: 1 } .allumee .lanterne img:last-child { opacity: 1; filter: none }
 
-.phrase { margin-top: clamp(2.5rem, 7vh, 5rem); font: 400 clamp(1.6rem, 1rem + 1.7vw, 2.8rem)/1.1 "Shippori Antique", sans-serif; letter-spacing: -.04em; text-wrap: balance }
+.phrase { margin-top: clamp(2.5rem, 7vh, 5rem); font: 700 clamp(1.6rem, 1rem + 1.7vw, 2.8rem)/1.1 "Zen Kaku Gothic New", "Hiragino Sans", sans-serif; letter-spacing: -.04em; text-wrap: balance }
 .retour { display: inline-flex; align-items: center; gap: .7rem; min-height: 2.75rem; margin-top: 1.1rem; color: inherit; font-weight: 500; text-underline-offset: .35em; text-decoration-thickness: 1px } .retour svg { transition: transform .5s cubic-bezier(.16, 1, .3, 1) } .retour:hover svg { transform: translateX(6px) }
-:focus-visible { outline: 2px solid var(--jaune); outline-offset: 8px; border-radius: 4px }
+:focus-visible { outline: 2px solid var(--lanterne); outline-offset: 8px; border-radius: 4px }
 
 /* Arrivée : un seul fondu, comme un œil qui s'habitue */
 .lueur, .nombre, .phrase, .retour { animation: arrive 1.4s cubic-bezier(.2, .7, .2, 1) backwards } .phrase { animation-delay: .25s } .retour { animation-delay: .4s } @keyframes arrive { from { opacity: 0 } }

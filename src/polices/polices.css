@@ -1,28 +1,6 @@
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-65.woff2") format("woff2");unicode-range:U+6A9C}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-72.woff2") format("woff2");unicode-range:U+6F06}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-75.woff2") format("woff2");unicode-range:U+55AA}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-79.woff2") format("woff2");unicode-range:U+673A}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-82.woff2") format("woff2");unicode-range:U+9676}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-85.woff2") format("woff2");unicode-range:U+76BF}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-87.woff2") format("woff2");unicode-range:U+6795}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-89.woff2") format("woff2");unicode-range:U+706F}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-94.woff2") format("woff2");unicode-range:U+7AF9}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-95.woff2") format("woff2");unicode-range:U+6577}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-99.woff2") format("woff2");unicode-range:U+7D99}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-103.woff2") format("woff2");unicode-range:U+5BDD}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-104.woff2") format("woff2");unicode-range:U+7D19}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-105.woff2") format("woff2");unicode-range:U+5341}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-108.woff2") format("woff2");unicode-range:U+591C,U+5EA7}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-109.woff2") format("woff2");unicode-range:U+706B}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-110.woff2") format("woff2");unicode-range:U+5177,U+5668,U+5BA4,U+9589}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-112.woff2") format("woff2");unicode-range:U+548C,U+571F}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-113.woff2") format("woff2");unicode-range:U+795E}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-114.woff2") format("woff2");unicode-range:U+5E97,U+6728}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-115.woff2") format("woff2");unicode-range:U+5BB6,U+6C34}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-116.woff2") format("woff2");unicode-range:U+4ED8,U+91D1}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-117.woff2") format("woff2");unicode-range:U+5E74,U+9593}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-118.woff2") format("woff2");unicode-range:U+65E5,U+6708}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-119.woff2") format("woff2");unicode-range:U+3046,U+304C,U+304D,U+304E,U+304F,U+3051,U+3057,U+3058,U+305F,U+3064,U+3068,U+306E,U+3072,U+307F,U+3082,U+308B,U+308F}
-@font-face{font-family:"Noto Sans JP";font-weight:100 900;font-display:swap;src:url("./noto-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
-@font-face{font-family:"Figtree";font-weight:300 900;font-display:swap;src:url("./figtree.woff2") format("woff2")}
-@font-face{font-family:"Shippori Antique";font-weight:400;font-display:swap;src:url("./shippori.woff2") format("woff2");unicode-range:U+0000-00FF,U+0152-0153,U+2000-206F,U+20AC,U+2212}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:400;font-display:swap;src:url("./zen-latin-400.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:500;font-display:swap;src:url("./zen-latin-500.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url("./zen-latin-700.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:700;font-display:swap;src:url("./zen-kanji-700.woff2") format("woff2");unicode-range:U+3046,U+304C,U+304D,U+304E,U+304F,U+3051,U+3057,U+3058,U+305F,U+3064,U+3068,U+306E,U+3072,U+307F,U+3082,U+308B,U+308F,U+4ED8,U+5177,U+5341,U+548C,U+55AA,U+5668,U+571F,U+591C,U+5BA4,U+5BB6,U+5BDD,U+5E74,U+5E97,U+5EA7,U+6577,U+65E5,U+6708,U+6728,U+673A,U+6795,U+6A9C,U+6C34,U+6F06,U+706B,U+706F,U+76BF,U+795E,U+7AF9,U+7D19,U+7D99,U+91D1,U+9589,U+9593,U+9676}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url("./zen-latin-900.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193,U+2212}
+@font-face{font-family:"Zen Kaku Gothic New";font-weight:900;font-display:swap;src:url("./zen-kanji-900.woff2") format("woff2");unicode-range:U+3046,U+304C,U+304D,U+304E,U+304F,U+3051,U+3057,U+3058,U+305F,U+3064,U+3068,U+306E,U+3072,U+307F,U+3082,U+308B,U+308F,U+4ED8,U+5177,U+5341,U+548C,U+55AA,U+5668,U+571F,U+591C,U+5BA4,U+5BB6,U+5BDD,U+5E74,U+5E97,U+5EA7,U+6577,U+65E5,U+6708,U+6728,U+673A,U+6795,U+6A9C,U+6C34,U+6F06,U+706B,U+706F,U+76BF,U+795E,U+7AF9,U+7D19,U+7D99,U+91D1,U+9589,U+9593,U+9676}

@@ -1,84 +1,94 @@
-#acte2 { position: relative; background: url("/assets/fibres.webp") 0 0 / 1200px var(--affiche) }
+#acte2 { position: relative; background: var(--encre) }
+.hors-vue { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 
-.nuit-hero { overflow-x: clip; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; padding: var(--entete) var(--marge) clamp(1.8rem, 5vh, 3.25rem) }
-.nuit-hero::after { content: ""; position: absolute; inset: auto 0 0; height: 35%; background: linear-gradient(transparent, var(--affiche)); pointer-events: none }
-.nuit-titre { grid-area: 1 / 1; align-self: center; display: grid; justify-items: center }
-.nuit-kanji { display: flex; justify-content: space-between; width: 100%; font-size: min(17.4vw, 46svh); font-weight: 800; line-height: 1; letter-spacing: -.02em; white-space: nowrap }
-.nuit-nom { position: relative; z-index: 11; justify-self: start; font-size: clamp(2.2rem, 4.4vw, 4.8rem); margin-top: .4em }
-.nuit-lanterne { grid-area: 1 / 1; place-self: center; height: min(52svh, 33rem); aspect-ratio: .62 }
-.nuit-bas { position: relative; z-index: 11; display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem }
-.nuit-bas > p { max-width: 34rem } .signature { display: block; font: 400 1.25em/1.4 var(--titre); letter-spacing: -.02em }
+/* ── 1. L'affiche : le titre de part et d'autre de la lampe. Couleur et taille des lettres : sections/nuit/projecteur.js */
+.nuit-hero { display: grid; grid-template-columns: minmax(0, 1fr); height: 215svh }
+:is(.nuit-cadre, .nuit-devant) { position: sticky; top: 0; grid-area: 1 / 1; align-self: start; height: 100svh; min-height: 34rem; overflow: clip } .nuit-devant { z-index: 11; pointer-events: none } .nuit-devant :is(button, a, p) { pointer-events: auto }
+.nuit-titre, .nuit-parole { --creux: min(23vw, 37svh); position: absolute; inset: 0 0 4svh; display: grid; align-content: center }
+.nuit-titre { font: 900 min(14.2vw, 29svh)/.84 var(--titre); letter-spacing: -.055em; text-transform: uppercase; cursor: default }
+.nuit-ligne { display: grid; grid-template-columns: 1fr var(--creux) 1fr; white-space: nowrap }
+.nuit-mot { grid-column: 3 } .nuit-mot:first-child { grid-column: 1; justify-self: end }
+.lt { display: inline-block; font-style: normal; color: color-mix(in srgb, var(--hinoki) 26%, var(--encre)); will-change: transform }
+.nuit-kanji { position: absolute; left: var(--marge); top: calc(var(--entete) + 5svh); writing-mode: vertical-rl; font: 900 clamp(1.5rem, 2.3vw, 2.5rem)/1 var(--titre); letter-spacing: .12em; color: var(--lanterne) }
+.nuit-lanterne { position: absolute !important; left: 50%; top: 48%; translate: -50% -50%; height: min(54svh, 34rem, 78vw); aspect-ratio: .62 }
+.nuit-bas { position: absolute; inset: auto var(--marge) clamp(1.8rem, 5vh, 3.25rem); display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem }
+.nuit-bas > p { max-width: 30rem } .signature { display: block; font: 700 1.25em/1.4 var(--titre); letter-spacing: -.02em }
+.nuit-actions { display: grid; gap: .9rem } .mention { color: var(--lanterne); font: 700 clamp(1.2rem, 1rem + .7vw, 1.6rem)/1.25 var(--titre); letter-spacing: -.02em } .fin .mention { margin: -1rem 0 2rem }
+.nuit-rouge { --r: 0; position: absolute; inset: 0; background: var(--laque); clip-path: circle(calc(var(--r) * 92vmax) at var(--ix, 50%) var(--iy, 48%)) }
+.nuit-parole { grid-template-columns: 1fr var(--creux) 1fr; align-items: center; font-size: clamp(2rem, 1rem + 3.5vw, 4.9rem); line-height: 1.06; pointer-events: none !important; padding-inline: var(--marge) } .nuit-parole > span:first-child { justify-self: end; justify-content: flex-end; max-width: 7.4em } .nuit-parole > span:last-child { grid-column: 3 }
+html:not(.mouv) .nuit-hero, html:not(.mouv) .nuit-devant { height: auto } html:not(.mouv) :is(.nuit-cadre, .nuit-devant) { position: relative } html:not(.mouv) .nuit-devant { padding-top: 100svh } html:not(.mouv) :is(.nuit-titre, .nuit-lanterne) { inset-block-end: auto } html:not(.mouv) .nuit-titre { height: 96svh } html:not(.mouv) .nuit-lanterne { top: 48svh } html:not(.mouv) .nuit-bas { bottom: auto; top: 82svh } html:not(.mouv) .nuit-rouge { display: none } html:not(.mouv) .nuit-parole { position: static; display: block; background: var(--laque); padding-block: 5rem 0 } html:not(.mouv) .nuit-parole > span { justify-self: center !important; max-width: none !important; justify-content: center !important }
 
-/* Histoire : même principe que « Les idées », la lampe tient la colonne de gauche */
-.histoire { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); column-gap: clamp(4rem, 9vw, 10rem); padding: 0 var(--marge) }
-.histoire-colonne { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; padding: calc(var(--entete) + 4vh) 0 4vh }
-.histoire h2 { font-size: clamp(2.6rem, 1rem + 5.4vw, 6.6rem); max-width: 6.6em; margin-bottom: 30vh }
-.histoire-lampe { flex: 1; min-height: 0; display: grid; place-items: center }
-.histoire-lampe .ancre-lanterne { height: min(46svh, 27rem); aspect-ratio: .62 }
-.histoire-texte { position: relative; z-index: 11; padding: 38vh 0 38vh }
-.ligne { font: 400 clamp(1.6rem, 1rem + 2vw, 3rem)/1.26 var(--titre); letter-spacing: -.035em; margin: 0 0 36vh; max-width: 17em; text-wrap: pretty }
-.ligne:last-of-type { margin-bottom: 2.5rem }
-.ligne i { font-style: normal; color: var(--lampe) }
-.sous-titre { margin-top: 1.4rem; max-width: 52ch; color: var(--washi) }
+/* ── 2. Le manifeste : des phrases en grand, une image entière entre deux, qui monte à une autre vitesse */
+.histoire { background: var(--laque); color: var(--hinoki); padding: 14vh var(--marge) 16vh; overflow: clip }
+.ligne { justify-content: center; max-width: 17.5em; margin: 0 auto; font: 700 clamp(2.05rem, .6rem + 5vw, 6.2rem)/1.17 var(--titre); letter-spacing: -.045em }
+.souvenir { width: min(31vw, 30rem); margin: 9vh 0 9vh 4vw } .souvenir.droite { margin: 7vh 9vw 7vh auto } .souvenir img { width: 100%; height: auto; border-radius: 1.4rem } .souvenir.detoure { width: min(15vw, 13rem) } .souvenir.detoure img { border-radius: 0 }
 
-/* Les pièces : la nuit d'abord, puis une lampe s'allume ou descend, et la lumière gagne */
-.pieces { background: var(--encre) }
-.pieces-intro { position: relative; padding: 22vh 0 26vh; overflow: clip }
-.pieces-intro h2 { color: var(--jaune); font-size: 15.5vw; line-height: .9; letter-spacing: -.07em; white-space: nowrap } .pieces-intro h2 span { display: block; width: max-content; padding-inline: var(--marge) } .pieces-intro h2 span:last-child { margin-left: auto }
-.pieces-intro p { margin: 3rem var(--marge) 0 auto; width: min(23rem, 80vw); font-size: 1.1em; color: var(--washi) }
-.piece { position: relative; height: 230svh }
-.piece-cadre { position: sticky; top: 0; height: 100svh; overflow: hidden }
-.piece-fond, .photo-nuit, .photo-lumiere { position: absolute; inset: 0; overflow: hidden }
-.piece-fond img { width: 100%; height: 100%; object-fit: cover; max-width: none; will-change: transform }
-.photo-nuit img { filter: brightness(.2) saturate(.7) }
-.photo-lumiere img { filter: brightness(1.22) saturate(1.04) }
-.photo-lumiere { --m: radial-gradient(circle var(--r, 40vw) at var(--lx, 62%) var(--ly, 45%), #000 16%, rgb(0 0 0 / .78) 42%, rgb(0 0 0 / .28) 72%, transparent); -webkit-mask: var(--m); mask: var(--m) }
-.piece-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgb(16 16 16 / .75), transparent 18%, transparent 44%, rgb(16 16 16 / .78) 82%, var(--encre)) }
-.piece-texte { position: absolute; z-index: 2; inset: auto var(--marge) clamp(2rem, 6vh, 4.5rem); display: grid; grid-template-columns: 1fr minmax(0, 23rem); gap: .25rem 3rem; align-items: end }
-.piece-texte > :is(.piece-rang, h3) { grid-column: 1 } .piece-rang { grid-row: 1; align-self: end } .piece h3 { grid-row: 2 } .piece-bas { grid-area: 1 / 2 / 3 }
-.piece-rang { color: var(--jaune); font-weight: 500 }
-.piece h3 { font-size: clamp(3.4rem, 9.6vw, 11rem); line-height: .9; letter-spacing: -.065em; margin: .5rem 0 0 -.04em; white-space: nowrap }
-.piece-accroche { margin-bottom: 1.5rem; max-width: 30ch; font-size: 1.1em }
-.piece-reveil { min-height: 1.55em; margin-top: 1rem; color: var(--lampe) }
-.piece-lampe { position: absolute; right: 17vw; top: 15svh; height: min(34svh, 19rem); aspect-ratio: .62 }
+/* ── Le film (sections/nuit/film.js) */
+.film { background: var(--laque); color: var(--hinoki); padding: 4vh var(--marge) 26vh } .film-cadre { display: grid; justify-items: center; gap: 2.4rem } .film-titre { order: 2; text-align: center }
+.film-ecran { position: relative; width: min(100%, 68svh * 16 / 9); aspect-ratio: 16 / 9; display: grid; place-items: center; overflow: hidden; background: var(--encre); border-radius: 1.4rem; will-change: transform } .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--encre) }
+.film-lire { position: relative; min-height: 4rem; padding-inline: 2.2rem; font-size: 1.15rem } .lecture .film-lire { visibility: hidden } .film-attente { max-width: 26em; padding: 2rem; text-align: center }
 
-.lames { display: none; position: absolute; inset: 0; z-index: 3; grid-template-rows: repeat(9, 1fr); pointer-events: none } .lames i { background: var(--expert); margin-block: -.5px; transform: scaleX(0) } .lames i:nth-child(odd) { transform-origin: 0 50% } .lames i:nth-child(even) { transform-origin: 100% 50% }
+/* ── 3. Les cinq pièces, sur un écran : les lignes croisées, puis les pilules qui deviennent la grille (sections/nuit/pieces.js) */
+.chapitres { background: var(--hinoki); color: var(--encre) } .mouv .chapitres { height: 215svh; margin-top: -18svh } .passages .chapitres { height: calc(215svh + var(--passe)); scroll-margin-top: -104svh }
+.chap-cadre { position: relative; min-height: 100svh; overflow: clip } .mouv .chap-cadre { position: sticky; top: 0; height: 100svh }
+.croise { position: absolute; inset: 0; display: grid; align-content: center; gap: .04em; font: 900 min(19vw, 36svh)/.96 var(--titre); letter-spacing: -.06em; text-transform: uppercase; white-space: nowrap } html:not(.mouv) .croise { display: none }
+.rang { position: relative; display: flex } .rang span { position: relative; padding-inline: var(--marge) } .rang b { position: absolute; left: 0; top: .06em; bottom: .02em; width: 34vw; border-radius: .09em }
+.rang:nth-child(2) b { z-index: 1; width: 22vw; mix-blend-mode: multiply }
+.bento-tete { position: absolute; z-index: 2; inset: calc(var(--entete) + .6rem) clamp(.75rem, 2.2vw, 2.25rem) auto; display: flex; align-items: baseline; gap: .4rem 2.5rem; padding-inline: .4rem }
+.bento-tete h2 { font-size: clamp(1.7rem, 1rem + 1.7vw, 2.9rem) } .bento-tete p { white-space: nowrap } .bento-compte { margin-left: auto; white-space: nowrap } .bento-compte b { font: 900 1.7em/1 var(--titre); color: var(--laque) }
+.bento { position: absolute; inset: calc(var(--entete) + 4.6rem) clamp(.75rem, 2.2vw, 2.25rem) 1.1rem }
+.tuile { position: absolute; left: 0; top: 0; overflow: hidden; background: var(--encre); color: var(--hinoki); will-change: transform; pointer-events: none } .pret .tuile { pointer-events: auto }
+.tuile:focus-visible { outline: 3px solid var(--laque); outline-offset: 3px }
+.tuile-fond, .photo-nuit, .photo-lumiere { position: absolute; inset: 0; display: block } .tuile-fond img { width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: var(--px, 50%) 50% }
+.photo-nuit img { filter: brightness(.56) saturate(.8) } .photo-lumiere img { filter: brightness(1.2) saturate(1.05) }
+.photo-lumiere { --m: radial-gradient(circle var(--r, 40vw) at var(--lx, 50%) var(--ly, 50%), #000 30%, rgb(0 0 0 / .7) 55%, transparent); -webkit-mask: var(--m); mask: var(--m) }
+.tuile-fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 40%, rgb(32 35 29 / .86)) }
+.tuile-texte { position: absolute; inset: auto 0 0; display: block; min-width: 13rem; padding: clamp(1rem, 1.5vw, 1.6rem); opacity: var(--nom, 1); text-align: left }
+.tuile-sens { display: block; color: var(--lanterne); font-weight: 500; line-height: 1.3 } .tuile-nom { display: block; font: 700 clamp(1.8rem, 1rem + 1.75vw, 3.1rem)/1.08 var(--titre); letter-spacing: -.05em }
+.tuile-plus { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .6s var(--glisse) } .tuile-etat { overflow: hidden; max-width: 34ch; opacity: 0; line-height: 1.4; transition: opacity .35s }
+.tuile:is(:hover, :focus-visible, [aria-pressed="true"]) .tuile-plus { grid-template-rows: 1fr } .tuile:is(:hover, :focus-visible, [aria-pressed="true"]) .tuile-etat { opacity: 1; padding-top: .45rem; transition-delay: .12s }
+html:not(.mouv) .chap-cadre { padding: calc(var(--entete) + 5rem) 1.2rem 1.2rem } html:not(.mouv) .bento { position: relative; inset: auto; height: 78svh }
 
-.sosie { height: 230svh; background: linear-gradient(var(--expert), var(--expert)) }
-.sosie-cadre { position: sticky; top: 0; height: 100svh; padding: var(--entete) var(--marge) 2rem; display: grid; grid-template-columns: 1fr 1.05fr; gap: 3vw; align-items: center }
-.sosie-texte { position: relative; z-index: 2 }
-.sosie-texte h2 { color: var(--jaune); position: relative; width: fit-content; font-size: clamp(2.8rem, 1rem + 5.6vw, 7rem) }
-.sosie-texte > p { max-width: 34ch; margin: 1.4rem 0 1.8rem }
-.sosie-texte .piece-reveil { margin: 1rem 0 0 }
-.sosie-texte h2::before, .sosie-texte h2::after { content: attr(data-glitch) / ""; position: absolute; inset: 0; opacity: 0; pointer-events: none }
-.glitch .sosie-texte h2::before { opacity: 1; color: #9fb7a4; animation: casse .38s steps(3) infinite }
-.glitch .sosie-texte h2::after { opacity: 1; color: #ff6a4a; animation: casse .29s steps(2) infinite reverse }
+/* ── 4. Les deux lampes : deux colonnes qui parlent, la phrase dite au centre (sections/nuit/voix.js) */
+.voix { position: relative; background: var(--encre) } .mouv .voix { height: calc(265svh + 15vw) } .passages .voix { height: calc(265svh + 15vw + var(--passe)) }
+.voix-cadre { z-index: 11; position: relative; min-height: 100svh; padding: calc(var(--entete) + .5rem) var(--marge) clamp(1.6rem, 4vh, 2.8rem); display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2.3fr) minmax(15rem, 1fr); gap: 2vw; align-items: stretch } .mouv .voix-cadre { position: sticky; top: 0; height: 100svh }
+.parleur { grid-row: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center } .parleur-ancien { grid-column: 1 } .parleur-sosie { grid-column: 3 } .voix-centre { grid-area: 1 / 2 }
+.parleur > :first-child { flex: 1; min-height: 0; max-height: 29rem; width: auto; aspect-ratio: .64; max-width: 100%; margin-bottom: 1.2rem } .parleur h3 { font-size: clamp(1.5rem, 1rem + 1vw, 2.2rem); margin-bottom: .9rem } .parleur ul { display: grid; gap: .5rem; width: min(100%, 18rem); align-content: start; min-height: 10.6rem }
+.extrait { --p: 0; position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .8rem; width: 100%; min-height: 3.2rem; padding: 0 1.15rem 0 .5rem; border-radius: 99px; background: rgb(250 234 195 / .09); box-shadow: inset 0 0 0 1px rgb(250 234 195 / .16); font-weight: 500; transition: background-color .3s, color .3s } .extrait:hover { background: rgb(250 234 195 / .17) } .extrait small { font-size: .9rem; opacity: .8 }
+.extrait::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lanterne); transform: scaleX(var(--p)); transform-origin: 0 50% } .parleur-sosie .extrait::before { background: var(--braise) } .extrait[aria-pressed="true"] { background: var(--hinoki); color: var(--encre) } .extrait:focus-visible { border-radius: 99px }
+.extrait-icone { display: grid; place-items: center; width: 2.3rem; height: 2.3rem; border-radius: 50%; background: var(--lanterne); color: var(--encre) } .parleur-sosie .extrait-icone { background: var(--hinoki) } .extrait-icone::before { content: ""; width: .72rem; height: .84rem; margin-left: .16rem; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%) } .extrait[aria-pressed="true"] .extrait-icone { background: var(--encre); color: var(--hinoki); transform: scale(calc(1 + var(--n, 0) * .28)) } .extrait[aria-pressed="true"] .extrait-icone::before { margin: 0; width: .7rem; height: .7rem; clip-path: none; border-radius: 2px }
+.voix-centre { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center }
+.voix-centre h2 { position: relative; width: fit-content; color: var(--lanterne); font-size: clamp(1.9rem, 1rem + 2.5vw, 3.6rem) }
+.voix-scene { display: grid; place-items: center; min-height: clamp(14rem, 40svh, 25rem); width: 100% } .voix-scene > * { grid-area: 1 / 1 } .voix-repos { display: grid; gap: .9rem; max-width: 27rem; font-size: 1.15em }
+.voix-dit { font: 700 clamp(1.8rem, .8rem + 2.6vw, 3.6rem)/1.14 var(--titre); letter-spacing: -.045em; max-width: 14.5em } .voix-dit span { opacity: .2; transition: opacity .25s } .voix-dit .dit { opacity: 1 } [data-parle="sosie"] .voix-dit { color: color-mix(in srgb, var(--hinoki) 82%, var(--encre)) }
+.voix-toc { min-height: 1.55em; color: var(--lampe) }
+.voix h2::before, .voix h2::after { content: attr(data-glitch) / ""; position: absolute; inset: 0; opacity: 0; pointer-events: none }
+.glitch h2::before { opacity: 1; color: var(--hinoki); animation: casse .38s steps(3) infinite } .glitch h2::after { opacity: 1; color: var(--braise); animation: casse .29s steps(2) infinite reverse }
 @keyframes casse { 0% { clip-path: inset(8% 0 70% 0); translate: -.09em 0 } 35% { clip-path: inset(52% 0 22% 0); translate: .12em 0 } 70% { clip-path: inset(30% 0 52% 0); translate: -.14em 0 } 100% { clip-path: inset(78% 0 4% 0); translate: .07em 0 } }
-.sosie-lampes { display: flex; justify-content: space-evenly; align-items: center }
-.sosie-lampes > div { height: min(48svh, 28rem, 34vw); aspect-ratio: .64 }
 
-.kintsugi { height: 300vh; background: url("/assets/fibres.webp") 0 0 / 1200px var(--affiche) }
-.kintsugi-cadre { z-index: 2; position: sticky; top: 0; height: 100svh; overflow: hidden }
+.kintsugi { height: 300vh; background: var(--laque) }
+.kintsugi-cadre { z-index: 11; position: sticky; top: 0; height: 100svh; overflow: hidden }
 .kintsugi-bol { position: absolute; left: 60%; top: 10svh; translate: -50% 0; width: min(66vw, 92svh); height: min(56svh, 38rem) }
 .kintsugi-texte { position: absolute; z-index: 2; left: var(--marge); right: var(--marge); bottom: clamp(2rem, 8vh, 5rem); display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 4vw; align-items: end }
-.kintsugi-texte h2 { max-width: 6em; font-size: clamp(2.8rem, 1rem + 5.6vw, 7rem) } .kintsugi-texte p { max-width: 44ch; justify-self: end }
+.kintsugi-texte h2 { max-width: 5em; font-size: clamp(2.8rem, 1rem + 5.6vw, 7rem) } .kintsugi-texte p { max-width: 44ch; justify-self: end }
 
 /* ── Avant de venir : une fiche, une grande réponse par ligne */
 .infos { z-index: 12; overflow-x: clip; padding: clamp(6rem, 18vh, 11rem) var(--marge) 0; color: var(--encre) }
-.infos :focus-visible { outline-color: var(--affiche) !important }
-.infos h2 { color: var(--affiche); font-size: clamp(3.2rem, 11.5vw, 13rem); letter-spacing: -.07em; line-height: .88 }
+.infos :focus-visible { outline-color: var(--laque) !important }
+.infos h2 { color: var(--laque); font-size: clamp(3.2rem, 11.5vw, 13rem); letter-spacing: -.07em; line-height: .88 }
+/* Quand jouer ? : les vrais horaires, avant tout le reste */
+.quand { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 2rem 4vw; margin-top: clamp(3rem, 8vw, 7rem); padding: clamp(1.6rem, 3.6vw, 3.6rem); border-radius: clamp(1.4rem, 2.4vw, 2.4rem); background: var(--encre); color: var(--hinoki) }
+.quand h3 { font-size: clamp(2.2rem, 1rem + 3.6vw, 4.6rem); color: var(--lanterne) } .quand li { padding: 1.15rem 0; border-top: 1px solid rgb(250 234 195 / .22); font-size: clamp(1.15rem, 1rem + .75vw, 1.65rem); line-height: 1.4; text-wrap: pretty } .quand li:first-child { border: 0; padding-top: .2rem } .quand b { color: var(--lanterne) }
 .infos-liste { margin: clamp(3.5rem, 9vw, 8rem) 0 clamp(7rem, 15vw, 14rem) }
-.infos-liste > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 5fr); gap: 1rem 2rem; align-items: baseline; padding: 1.7rem 0; border-top: 1px solid rgb(16 16 16 / .18) }
-.infos-liste dt { color: var(--indigo); font-weight: 600 } .infos-liste dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: baseline }
-.infos-liste strong { color: var(--indigo); font: 400 clamp(1.8rem, 1rem + 2.7vw, 3.9rem)/1.04 var(--titre); letter-spacing: -.05em } .infos-liste dd span { color: var(--gris); max-width: 44ch; font-size: 1.0625rem; line-height: 1.55 }
-.niveaux h3 { color: var(--indigo); font-size: clamp(2.5rem, 1rem + 5vw, 6rem) }
-.niveaux-aide { display: flex; align-items: center; gap: .5rem; margin: 1.4rem 0 3rem; color: var(--gris) }
-.luciole { width: 1.35em; height: 1.35em; color: var(--jaune); flex: none }
+.infos-liste > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 5fr); gap: 1rem 2rem; align-items: baseline; padding: 1.7rem 0; border-top: 1px solid rgb(32 35 29 / .18) }
+.infos-liste dt { color: var(--encre); font-weight: 700 } .infos-liste dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem 3rem; align-items: baseline }
+.infos-liste strong { color: var(--encre); font: 700 clamp(1.8rem, 1rem + 2.7vw, 3.9rem)/1.04 var(--titre); letter-spacing: -.05em } .infos-liste dd span { color: var(--gris); max-width: 44ch; font-size: 1.0625rem; line-height: 1.55 }
+.niveaux h3 { color: var(--encre); font-size: clamp(2.5rem, 1rem + 5vw, 6rem) }
+.niveaux-aide { margin: 1.4rem 0 3rem; color: var(--gris) }
 /* Chaque niveau porte la couleur de sa carte : jaune, rouge d'affiche, vert-noir */
-.niveaux li button { --cn: var(--jaune); --ct: var(--encre); position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) 11rem 1.5rem; gap: 1rem 2rem; align-items: center; width: calc(100% + var(--marge) * 2); margin-inline: calc(var(--marge) * -1); padding: 2.4rem var(--marge); background: url("/assets/fibres.webp") 0 0 / 1200px var(--cn); color: var(--ct); transition: padding .6s var(--glisse) } .niveaux li:nth-child(2) button { --cn: var(--rouge); --ct: var(--washi) } .niveaux li:nth-child(3) button { --cn: var(--expert); --ct: var(--washi) }
-.niveaux li button:is(:hover, :focus-visible) { padding-block: 3.3rem } .niveaux li button:focus-visible { outline-offset: -10px; outline-color: var(--ct) !important; border-radius: 0 } .niveaux li:first-child .luciole { color: var(--affiche) }
-.niveau-nom { font: 400 clamp(2.4rem, 1rem + 4.6vw, 5.8rem)/1 var(--titre); letter-spacing: -.06em } .niveau-texte { font-size: 1.0625rem; line-height: 1.5 } .niveau-texte b { display: block; font-weight: 600 }
-.niveau-lucioles { display: flex; gap: .2rem }
+.niveaux li button { --cn: var(--lanterne); --ct: var(--encre); position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr) 11rem 1.5rem; gap: 1rem 2rem; align-items: center; width: calc(100% + var(--marge) * 2); margin-inline: calc(var(--marge) * -1); padding: 2.4rem var(--marge); background: var(--cn); color: var(--ct); transition: padding .6s var(--glisse) } .niveaux li:nth-child(2) button { --cn: var(--laque); --ct: var(--hinoki) } .niveaux li:nth-child(3) button { --cn: var(--encre); --ct: var(--hinoki) }
+.niveaux li button:is(:hover, :focus-visible) { padding-block: 3.3rem } .niveaux li button:focus-visible { outline-offset: -10px; outline-color: var(--ct) !important; border-radius: 0 } .niveau-nom { font: 700 clamp(2.4rem, 1rem + 4.6vw, 5.8rem)/1 var(--titre); letter-spacing: -.06em } .niveau-texte { font-size: 1.0625rem; line-height: 1.5 } .niveau-texte b { display: block; font-weight: 700 }
+.niveau-aides { line-height: 1.2 } .niveau-aides b { display: block; font: 700 clamp(1.8rem, 1rem + 2vw, 3rem)/1 var(--titre); letter-spacing: -.04em }
 .niveau-action { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
 
 .fin { min-height: 100svh; overflow: clip }
@@ -88,33 +98,29 @@
 
 /* Passages : seulement quand le mouvement est permis */
 .passage { display: none; position: relative; z-index: 12; pointer-events: none }
-.mouv .passage { display: block; margin-top: -100svh }
-.mouv .iris { height: 200svh; margin-top: -200svh } .iris div { position: sticky; top: 0; height: 100svh; background: radial-gradient(circle at var(--ix, 28%) var(--iy, 50%), transparent calc(var(--r, 130) * 1vmax * .82), var(--encre) calc(var(--r, 130) * 1vmax + 1px)) }
-.mouv .histoire-texte { padding-bottom: 205vh }
-.mouv .piece:last-of-type { height: 350svh } .mouv .lames { display: grid }
-.mouv .sosie { height: 330svh }
-.mouv .fissure { height: 100svh } .fissure > div { position: absolute; inset: 0; background: linear-gradient(transparent 12vw, var(--affiche) 12vw) } .fissure > div::before { content: ""; position: absolute; inset: 12vw 0 0; background: url("/assets/fibres.webp") 0 100% / 1200px; -webkit-mask-image: linear-gradient(transparent, #000 16vw); mask-image: linear-gradient(transparent, #000 16vw) } .fissure.dessous { z-index: auto } .fissure svg { position: absolute; inset: 0 0 auto; width: 100%; height: 15vw } .fissure-or { fill: var(--jaune) } .fissure-terre { fill: var(--affiche) }
-.mouv .kintsugi { height: 400vh } .mouv .infos { margin-top: -100svh; box-shadow: 0 -2rem 6rem rgb(16 16 16 / .45) }
+/* La terre dépasse de la hauteur de ses dents : quand elle couvre l'écran, plus rien de la section d'avant ne se voit */
+.mouv .passage { display: block; margin-top: calc(-100svh - 15vw) }
+.mouv .fissure { height: calc(100svh + 15vw) } .fissure > div { position: absolute; inset: 0; background: linear-gradient(transparent 12vw, var(--laque) 12vw) } .fissure.dessous { z-index: auto } .fissure svg { position: absolute; inset: 0 0 auto; width: 100%; height: 15vw } .fissure-or { fill: var(--lanterne) } .fissure-terre { fill: var(--laque) }
+.mouv .kintsugi { height: 310vh } .mouv .infos { margin-top: -100svh; box-shadow: 0 -2rem 6rem rgb(32 35 29 / .45) }
 
 @media (max-width: 820px) {
-  .nuit-kanji { font-size: min(25vw, 21svh); align-self: center } .nuit-kanji span { writing-mode: vertical-rl; letter-spacing: 0; line-height: 1 }
-  .nuit-titre { align-self: stretch; grid-template-rows: 1fr auto } .nuit-nom { margin-top: .2em; font-size: 2.6rem }
-  .nuit-lanterne { height: min(34svh, 62vw); margin-bottom: 2.6rem }
-  .nuit-bas { flex-direction: column; align-items: start; gap: 1rem; margin-top: .5rem }
-  .histoire { grid-template-columns: 1fr } .histoire-colonne { position: relative; height: auto; padding: 14vh 0 0 } .histoire-lampe { margin-top: 2.5rem } .histoire-lampe .ancre-lanterne { height: 16rem }
-  .histoire-texte { padding: 3rem 0 18vh } .mouv .histoire-texte { padding-bottom: 95vh } .mouv .iris { margin-top: -100svh } .histoire h2 { margin-bottom: 5rem } .ligne { margin-bottom: 6rem }
-  .pieces-intro { padding-block: 16vh 18vh } .pieces-intro h2 { font-size: 18vw }
-  .piece { height: 190svh } .mouv .piece:last-of-type { height: 290svh }
-  .piece-fond { bottom: 32svh } .piece-fond::after { background: linear-gradient(var(--encre), transparent 14%, transparent 72%, var(--encre)) }
-  .piece-texte { grid-template-columns: 1fr; bottom: calc(1rem + env(safe-area-inset-bottom)) } .piece-texte > * { grid-area: auto !important } .piece h3 { font-size: 16.5vw } .piece-accroche { margin: .7rem 0 1rem; font-size: 1em; max-width: none } .piece-reveil { margin-top: .6rem }
-  .piece-lampe { right: auto; left: 50%; translate: -50% 0; top: 13svh; height: 23svh }
-  .sosie-cadre { grid-template-columns: 1fr; align-content: center } .sosie-lampes { order: -1 } .sosie-lampes > div { height: min(36svh, 62vw); aspect-ratio: .62 }
-  .kintsugi-bol { left: 50%; width: 94vw; top: 16svh; height: 40svh } .kintsugi-texte { grid-template-columns: 1fr } .kintsugi-texte p { justify-self: start } .mouv .kintsugi { height: 360vh }
-  .infos-liste > div, .infos-liste dd { grid-template-columns: 1fr; gap: .35rem } .niveaux li button { grid-template-columns: 1fr 1.5rem; gap: .6rem 1rem; padding-block: 1.9rem } .niveau-nom { grid-column: 1 } .niveau-texte, .niveau-lucioles { grid-column: 1 } .niveaux .fleche { grid-area: 1 / 2 }
+  .nuit-titre { inset: calc(var(--entete) + 1.2rem) 0 auto; font-size: min(19.5vw, 15svh); justify-items: center } .nuit-ligne { display: flex; gap: .2em }
+  .nuit-kanji { display: none } .nuit-lanterne { top: 53%; height: min(34svh, 68vw) }
+  .nuit-bas { flex-direction: column; align-items: start; gap: .9rem; bottom: calc(1.2rem + env(safe-area-inset-bottom)) } .nuit-bas .signature { font-size: 1.12em }
+  .nuit-parole { inset: auto 0 11svh; display: block; text-align: center; font-size: 9.4vw } .nuit-parole > span { max-width: 7em !important; margin-inline: auto; justify-content: center !important }
+  .histoire { padding-block: 10vh 16vh } .ligne { font-size: 9.2vw } .souvenir { width: 66vw; margin: 8vh 0 } .souvenir.droite { margin: 8vh 0 8vh auto } .souvenir.detoure { width: 34vw } .film { padding: 2vh var(--marge) 24vh } .film-lire { min-height: 2.9rem; padding-inline: 1.3rem; font-size: 1rem } .film-ecran { width: 100% }
+  .croise { font-size: 25vw } .rang b { width: 52vw } .rang:nth-child(2) b { width: 34vw }
+  .bento-compte span { position: absolute; clip-path: inset(50%) } .bento-tete h2 { font-size: 1.6rem; white-space: nowrap } .bento-tete { gap: .6rem } .bento-tete p:not(.bento-compte) { display: none } .bento { inset: calc(var(--entete) + 3.2rem) .75rem calc(.75rem + env(safe-area-inset-bottom)) } .tuile-texte { min-width: 0; padding: .8rem .85rem } .tuile-sens { font-size: .9rem } .tuile-nom { font-size: 1.35rem } .tuile-etat { font-size: .88rem; line-height: 1.3 }
+  .voix-cadre { grid-template-columns: 1fr 1fr; grid-template-rows: min(27svh, 15rem) 1fr auto auto; padding-top: calc(var(--entete) + .4rem); gap: .55rem .9rem } .parleur { display: contents } .parleur > * { grid-column: 1; justify-self: center; text-align: center } .parleur-sosie > * { grid-column: 2 }
+  .parleur > :first-child { grid-row: 1; height: 100%; margin: 0 } .voix-centre { grid-area: 2 / 1 / 3 / 3; justify-content: center } .parleur h3 { grid-row: 3; font-size: 1.25rem; margin: 0 } .parleur ul { grid-row: 4; width: 100%; min-height: 0 }
+  .voix-scene { min-height: 11.5rem } .voix-repos { font-size: 1rem; gap: .5rem } .voix-dit { font-size: 1.65rem } .extrait { gap: .5rem; padding-right: .6rem; font-size: .92rem; line-height: 1.15; min-height: 3rem } .extrait > span:nth-child(2) { text-align: left } .extrait small { display: none }
+  .quand { grid-template-columns: 1fr; gap: 1.2rem }
+  .kintsugi-bol { left: 50%; width: 94vw; top: 16svh; height: 40svh } .kintsugi-texte { grid-template-columns: 1fr } .kintsugi-texte p { justify-self: start } .mouv .kintsugi { height: 310vh }
+  .infos-liste > div, .infos-liste dd { grid-template-columns: 1fr; gap: .35rem } .niveaux li button { grid-template-columns: 1fr 1.5rem; gap: .6rem 1rem; padding-block: 1.9rem } .niveau-nom { grid-column: 1 } .niveau-texte, .niveau-aides { grid-column: 1 } .niveaux .fleche { grid-area: 1 / 2 }
   .fin-corps { grid-template-columns: 1fr; align-content: center } .fin h2 { font-size: 14vw } .fin-lanterne { order: -1; height: 17rem }
 }
 @media (prefers-reduced-motion: reduce) {
-  .piece, .kintsugi, .sosie { height: 100svh }
+  .kintsugi { height: 100svh }
 }
 
 /* Sans 3D : images fixes */

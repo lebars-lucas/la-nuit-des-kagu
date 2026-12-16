@@ -2,6 +2,8 @@ import { defineConfig } from 'vite'
 import fs from 'node:fs'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { balises, plan } from './outils/seo.js'
+import { contenu, reglages } from './src/contenu.js'
 
 const RACINE = import.meta.dirname
 const ASSETS = path.join(RACINE, 'public/assets')
@@ -36,9 +38,10 @@ function kagu() {
     },
     // En local, une adresse inconnue montre la page 404, comme chez un hébergeur
     configurePreviewServer: (s) => void s.middlewares.use(perdu),
+    generateBundle() { for (const [fileName, source] of Object.entries(plan(contenu.seo))) this.emitFile({ type: 'asset', fileName, source }) },
     async transformIndexHtml(html, ctx) {
       const lire = (f) => (ctx.server ? ctx.server.ssrLoadModule(f) : import(pathToFileURL(path.join(RACINE, f)).href))
-      const { couleurs } = await lire('/src/reglages.js')
+      const { couleurs } = await lire('/src/reglages.js'), textes = await lire('/src/contenu.js')
       html = html.replace('</head>', `<style>:root{${Object.entries(couleurs).map(([k, v]) => `--${k}:${v}`).join(';')}}</style>\n</head>`).replace(/%([A-Z]+)%/g, (m, k) => couleurs[k.toLowerCase()] ?? m) // %AFFICHE%, %INDIGO%… dans les pages
       if (ctx.path.endsWith('404.html')) {
         const p = await lire('/src/perdu-page.js')
@@ -46,14 +49,14 @@ function kagu() {
       }
       if (ctx.path.endsWith('contact.html')) {
         const p = await lire('/src/contact-page.js')
-        return html.replace('<!--page-->', () => p.rendre({ logo: fs.readFileSync(path.join(ASSETS, 'logo-kagu.svg'), 'utf8') })).replaceAll('%TITRE%', p.titre).replaceAll('%DESCRIPTION%', p.description)
+        return html.replace('<!--page-->', () => p.rendre({ logo: fs.readFileSync(path.join(ASSETS, 'logo-kagu.svg'), 'utf8') })).replace('<!--seo-->', () => balises({ ...textes, fichiers: lister(), titre: p.titre, description: p.description, chemin: '/contact.html' })).replaceAll('%TITRE%', p.titre).replaceAll('%DESCRIPTION%', p.description)
       }
       const { rendre } = await lire('/src/page.js')
       const logo = fs.readFileSync(path.join(ASSETS, 'logo-kagu.svg'), 'utf8')
-      const r = rendre({ fichiers: lister(), logo })
-      return html.replace('<!--page-->', () => r.page).replaceAll('%TITRE%', r.titre).replaceAll('%DESCRIPTION%', r.description)
+      const r = rendre({ fichiers: lister(), logo, local: !!ctx.server })
+      return html.replace('<!--page-->', () => r.page).replace('<!--seo-->', () => balises({ ...textes, fichiers: lister(), titre: r.titre, description: r.description, fiche: true })).replaceAll('%TITRE%', r.titre).replaceAll('%DESCRIPTION%', r.description)
     },
   }
 }
 
-export default defineConfig({ base: './', plugins: [kagu()], appType: 'mpa', build: { rollupOptions: { input: { index: 'index.html', contact: 'contact.html', 404: '404.html' } }, target: 'es2022', chunkSizeWarningLimit: 900 } })
+export default defineConfig({ base: './', plugins: [kagu()], appType: 'mpa', build: { assetsDir: 'fichiers', rollupOptions: { input: { index: 'index.html', contact: 'contact.html', 404: '404.html' } }, target: 'es2022', chunkSizeWarningLimit: 900 } })

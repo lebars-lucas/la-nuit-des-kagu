@@ -10,9 +10,10 @@ const champ = (k, d, type, auto) => `<div class="champ"><label for="c-${k}">${t(
 export const titre = c.titrePage, description = c.description
 export const rendre = ({ logo }) => `
 <a class="evitement" href="#formulaire">Aller au formulaire</a>
-<header class="entete">
-  <a class="logo" href="./" aria-label="Kagu, retour à l’accueil">${logo.replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/viewBox="[^"]*"/, 'viewBox="290 387 121 116"').replace(/id="Calque_1"/, 'class="logo-kagu" aria-hidden="true"')}</a>
-  <nav aria-label="Principal"><a href="./#collection">Collection</a><a href="./#nuit">La nuit des Kagu</a><a href="./contact.html" aria-current="page">Contact</a></nav>
+<header class="entete entete-courte">
+  <div class="noren" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>
+  <a class="entete-logo" href="./" aria-label="Kagu, retour à l’accueil">${logo.replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '').replace(/viewBox="[^"]*"/, 'viewBox="290 387 121 116"').replace(/id="Calque_1"/, 'class="logo-kagu" aria-hidden="true"')}</a>
+  <nav class="entete-nav" aria-label="Principal"><span class="fil" aria-hidden="true"></span><ul><li><a href="./#collection">Collection</a></li><li><a href="./#nuit">La nuit des Kagu</a></li><li><a href="./contact.html" aria-current="page">Contact</a></li></ul></nav>
 </header>
 <main class="contact">
   <div class="saisie">

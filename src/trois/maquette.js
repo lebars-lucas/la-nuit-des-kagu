@@ -81,7 +81,7 @@ export class Maquette extends T.Group {
     const M = {
       x: bois({ clair: '#cda571', fonce: '#9a6a38', graine: 3, axe: 'x', echelle: 2.6, joints: 0.42 }), z: bois({ clair: '#cda571', fonce: '#9a6a38', graine: 5, axe: 'z', echelle: 2.6 }), y: bois({ clair: '#c79b63', fonce: '#8f5f30', graine: 8, axe: 'x', echelle: 4 }),
       brule: bois({ clair: '#4a3021', fonce: '#1d110a', graine: 2, axe: 'x', echelle: 2.4, rugosite: 0.5 }),
-      mur: uni('#ecdcc2', 1), p: uni('#efe5d3', 1), t: uni('#a8967c', 1), e: uni('#8fa096', 0.3), n: uni('#33415c', 0.95), a: uni(couleurs.affiche, 0.95), tatami: uni('#b3a673', 1),
+      mur: uni('#ecdcc2', 1), p: uni('#efe5d3', 1), t: uni('#a8967c', 1), e: uni('#8fa096', 0.3), n: uni('#33415c', 0.95), a: uni(couleurs.laque, 0.95), tatami: uni('#b3a673', 1),
     }
     M.b = M.y; M.f = M.brule
     const maille = (g, m, ou) => { const o = new T.Mesh(Array.isArray(g) ? fusion(g) : g, m); o.castShadow = o.receiveShadow = true; ou.add(o); return o }
@@ -91,6 +91,8 @@ export class Maquette extends T.Group {
     maille([pave(10.9, 0.16, 9, 0, by - 0.16, 0, 0.03), pave(10.9, 0.62, 0.2, 0, by + 0.1, -4.4, 0.03), pave(10.9, 0.62, 0.2, 0, by + 0.1, 4.4, 0.03), pave(0.2, 0.62, 9, -5.35, by + 0.1, 0, 0.03), pave(0.2, 0.62, 9, 5.35, by + 0.1, 0, 0.03)], M.brule, cadre)
     // L'entrée et l'ascenseur restent fixes
     maille(pave(2.84, 0.1, 2.06, 8.5 - CX, 0, 7 - CZ), M.x, cadre); maille([pave(1.1, 1.3, 1.1, 9.3 - CX, 0.7, 7.4 - CZ, 0.02), pave(EP, 1, 0.9, 7.2 - CX, 0.55, 6.45 - CZ, 0.01)], M.mur, cadre); maille(pave(0.7, 0.98, 0.04, 9.3 - CX, 0.56, 7.96 - CZ, 0.008), M.brule, cadre)
+    // La caisse s'éteint avec le magasin : même voile que les pièces
+    this.ombreCaisse = new T.Mesh(new T.BoxGeometry(2.95, 1.6, 2.2).translate(8.5 - CX, 0.75, 7 - CZ), new T.MeshBasicMaterial({ color: '#14160f', transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); this.ombreCaisse.renderOrder = 5; this.ombreCaisse.visible = false; cadre.add(this.ombreCaisse)
     this.add(cadre)
 
     this.plateaux = ORDRE.map((nom) => {
@@ -110,8 +112,10 @@ export class Maquette extends T.Group {
       if (dehors) { const s = shoji(p - 0.06, MUR), poser = (q) => q.rotateY(Math.PI / 2).translate(EP / 2, 0.05, p / 2); maille(poser(s.bois), M.y, corps); maille(poser(s.papier), lum, corps) }
       for (const [k, v] of Object.entries(contenu(nom, l, p))) if (v.length) maille(v, M[k], corps)
       const [lx, ly, lz, r] = LAMPES[nom]
-      maille(new T.SphereGeometry(r, 36, 24).scale(1, nom === 'salon' ? 1.45 : 1.12, 1).translate(lx, ly, lz), lum, corps).castShadow = false
+      const globe = (maille(new T.SphereGeometry(r, 36, 24).scale(1, nom === 'salon' ? 1.45 : 1.12, 1).translate(lx, ly, lz), lum, corps)); globe.castShadow = false
       maille(cyl(0.02, Math.max(0.02, ly - r), lx, (ly - r) / 2 + 0.03, lz, 8), M.brule, corps)
+      // L'ombre d'une pièce éteinte : un voile posé sur tout le plateau, invisible en temps normal (voir fermer)
+      const ombre = (g.ombre = new T.Mesh(new T.BoxGeometry(l + 0.1, MUR + 0.3, p + 0.1).translate(l / 2, MUR / 2 + 0.04, p / 2), new T.MeshBasicMaterial({ color: '#14160f', transparent: true, opacity: 0, depthWrite: false, toneMapped: false }))); ombre.renderOrder = 2; corps.add(ombre)
       g.feu = feu; g.lampe = new T.Vector3(lx - l / 2, ly, lz - p / 2); g.tour = PLAN[nom].tour; g.haut = 0; g.actif = 0
       this.add(g); return g
     })
@@ -131,7 +135,9 @@ export class Maquette extends T.Group {
     // on recentre doucement sur le plateau choisi
     const d = new T.Vector3(this.vx, 0.6, this.vz).multiplyScalar(0.2 * k).applyEuler(this.rotation)
     this.position.copy(centre).sub(d); this.position.y -= (1 - doux(pose, 0, 0.45)) * 7
+    this.cadre.position.y = 0; this.ombreCaisse.visible = false
     this.plateaux.forEach((g, i) => {
+      g.ombre.visible = false
       const q = doux(pose, 0.3 + i * 0.09, 0.62 + i * 0.09)
       g.actif = va(g.actif, i === c ? 1 : 0, 4.2); g.haut = va(g.haut, i === c ? 1 : 0, 3.6)
       g.position.copy(g.maison); g.position.y = 0.02 + g.haut * 1.75 + (1 - q) * (7 + i * 1.6) + f * g.haut * Math.sin(t * 0.9) * 0.05
@@ -140,5 +146,24 @@ export class Maquette extends T.Group {
     })
     if (A) this.lampe.position.copy(A.lampe).applyEuler(A.rotation).add(A.position).add({ x: 0.1, y: 0.35, z: 0.25 })
     this.lampe.intensity = (A ? A.actif : 0) * 7.5 * k * k * 3
+  }
+
+  // La fermeture (fermeture.js) : S.feux allume ou éteint chaque pièce, S.hauts la soulève, S.vols l'emporte,
+  // S.chute et S.socle font sortir la maquette, puis son cadre, par le bas.
+  fermer({ t, S, centre, taille }) {
+    const k = taille / 13.6
+    this.scale.setScalar(k); this.rotation.set(0.62, -0.62 + (1 - S.jour) * 0.2 + S.hauts[0] * 0.12 + Math.sin(t * 0.3) * 0.01, 0)
+    this.position.copy(centre); this.position.y -= S.chute * 11
+    this.cadre.position.y = -S.socle * 15
+    this.ombreCaisse.visible = true; this.ombreCaisse.material.opacity = (1 - S.jour) * 0.84 // elle reste éteinte : le magasin est fermé
+    this.plateaux.forEach((g, i) => {
+      const haut = S.hauts[i], vol = S.vols[i]
+      g.actif = g.haut = 0; g.position.copy(g.maison).multiplyScalar(1 + haut * 0.1 + vol * 0.5); g.position.y = 0.02 + haut * (0.75 + (i % 3) * 0.3 + Math.sin(t * 2.1 + i * 1.7) * 0.08) + vol * 17
+      g.rotation.set(haut * Math.sin(t * 1.7 + i) * 0.03 + vol * 0.3, vol * (i % 2 ? -0.5 : 0.5), haut * Math.cos(t * 1.5 + i * 2) * 0.03)
+      g.feu.value = S.feux[i] * (1 + Math.sin(t * 1.3 + i) * R.battement)
+      g.ombre.visible = true; g.ombre.material.opacity = (1 - S.feux[i]) * 0.84
+    })
+    const allumees = S.feux.reduce((a, b) => a + b) / 5
+    this.lampe.position.set(0.4, 2.6, 0.6); this.lampe.intensity = allumees * (1 - S.jour) * (1 - S.vols[0]) * 60 * k * k
   }
 }
